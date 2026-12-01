@@ -12,7 +12,7 @@ const R=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[
 function G(s,A){s=s.trim();let i=0,cur;
 const cc=v=>(v=v.replaceAll("$",""),[v.charCodeAt(0)-64,+v.slice(1)]);
 const rn=v=>{let p=v.split(":"),a=cc(p[0]);if(!p[1])return[1,a[0],a[1]];let b=cc(p[1]);return[2,Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])]};
-const nx=()=>{R.lastIndex=i;let m=R.exec(s);if(!m){if(i<s.length)throw 0;cur=null}i=R.lastIndex;
+const nx=()=>{R.lastIndex=i;let m=R.exec(s);if(!m){if(i<s.length)throw 0;cur=null;return}i=R.lastIndex;
 cur=m[1]?[0,+m[1]]:m[2]?[0,m[2].slice(1,-1).replaceAll('""','"')]:m[3]?rn(m[3]):m[4]?[3,m[4].toUpperCase()]:[4,m[5]]};
 const o=v=>cur&&cur[0]==4&&cur[1]==v;
 const x=v=>{if(!o(v))throw 0;nx()};
